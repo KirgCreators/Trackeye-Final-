@@ -1,0 +1,227 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="./style.css" rel="stylesheet">
+<link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+
+<!-- Leaflet & Plotly -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+
+<style>
+body { background:black; color:white; font-family:sans-serif; }
+.defect-badge { padding:4px 8px; border-radius:5px; font-weight:bold; }
+.defect-high { background:#ef4444; color:white; }
+.status-ok { background:#22c55e; color:white; }
+
+#rplidarView { background:#0f172a; position: relative; }
+.lidar-indicator {
+  position:absolute; top:10px; right:10px; width:12px; height:12px;
+  border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+button { cursor:pointer; transition:0.2s; background:#f97316; color:white; border:none; border-radius:6px; padding:8px 16px; font-weight:bold; }
+button:hover { filter:brightness(1.2); }
+button:active { filter:brightness(0.8); }
+
+.container { max-width:1200px; margin:auto; padding:10px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.bg-gray-800 { background:#1f2937; }
+.rounded-lg { border-radius:10px; }
+.p-4 { padding:10px; }
+.text-center { text-align:center; }
+.font-bold { font-weight:bold; }
+.mt-2 { margin-top:8px; }
+.py-2 { padding-top:8px; padding-bottom:8px; }
+.flex { display:flex; }
+.justify-between { justify-content:space-between; }
+.justify-center { justify-content:center; }
+.gap-4 { gap:10px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:6px 8px; border-bottom:1px solid #374151; text-align:left; }
+thead tr { background:#111827; }
+</style>
+</head>
+
+<body>
+<nav class="py-2">
+  <div class="container flex justify-between">
+    <img src="images/logo.png" class="h-10 bg-gray-800 rounded-lg">
+    <ul class="flex gap-4 font-bold">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About</a></li>
+      <li><a href="product.html">Product</a></li>
+      <li><a href="data.html" class="text-orange-400">Data</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+<h2 class="text-center text-4xl font-bold mb-3">Dashboard</h2>
+
+<div class="grid">
+  <!-- MAP -->
+  <div class="bg-gray-800 p-4 rounded-lg">
+    <div id="map" style="height:220px;"></div>
+    <h3 class="mt-2 font-bold">Map</h3>
+  </div>
+
+  <!-- LIDAR -->
+  <div class="bg-gray-800 p-4 rounded-lg">
+    <div id="rplidarView" class="rounded-md flex items-center justify-center" style="height:220px;">
+      <div class="lidar-indicator" id="lidarIndicator"></div>
+      <div id="lidarChart" style="height:180px; width:100%;"></div>
+      <div style="position:absolute; bottom:5px; font-size:12px; color:white;">
+        Scans: <span id="lidarScans">0</span> | Defects: <span id="lidarDefects">0</span>
+      </div>
+    </div>
+    <h3 class="mt-2 font-bold">RPLidar</h3>
+  </div>
+
+  <!-- CAMERA -->
+  <div class="bg-gray-800 p-4 rounded-lg">
+    <img id="webcam" src="http://localhost:8080/?action=stream" style="width:100%; height:220px; object-fit:cover;">
+    <h3 class="mt-2 font-bold">Webcam</h3>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="flex justify-center gap-4 py-5">
+  <button id="btnStart">Start</button>
+  <button id="btnStop">Stop</button>
+  <button id="btnReset">Reset</button>
+</div>
+
+<!-- DATA TABLE -->
+<div class="bg-black p-4 rounded-lg text-white">
+  <table>
+    <thead class="bg-gray-800 text-white">
+      <tr>
+        <th>Timestamp</th><th>Latitude</th><th>Longitude</th><th>Thickness (mm)</th><th>Status</th><th>Severity</th>
+      </tr>
+    </thead>
+    <tbody id="data-log"></tbody>
+  </table>
+</div>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const API_BASE = "http://trackeye.local:3001";
+  let lidarScans = 0, lidarDefects = 0;
+
+  // MAP
+  const map = L.map('map').setView([3.1390,101.6869], 14);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+  let currentMarker = null;
+
+  // Plotly LIDAR thickness vs time
+  let lidarTrace = { x: [], y: [], mode:'lines+markers', type:'scatter' };
+  let lidarLayout = {
+    paper_bgcolor:'#0f172a',
+    plot_bgcolor:'#0f172a',
+    font:{color:'white'},
+    margin:{t:20},
+    xaxis:{title:'Time', color:'white', gridcolor:'#334155'},
+    yaxis:{title:'Thickness (mm)', color:'white', gridcolor:'#334155'}
+  };
+  Plotly.newPlot('lidarChart',[lidarTrace], lidarLayout, {displayModeBar:false});
+
+  // Load inspection logs (table + graph + map marker latest)
+  async function loadInspectionLogs() {
+    try {
+      const res = await fetch(`${API_BASE}/api/inspection_logs`);
+      const rows = await res.json();
+
+      const tbody = document.getElementById("data-log");
+      tbody.innerHTML = "";
+
+      const xs = [];
+      const ys = [];
+
+      // reset counter
+      lidarScans = 0;
+      lidarDefects = 0;
+
+      // rows currently dari latest -> lama, so kita reverse untuk graph
+      rows.reverse().forEach(r => {
+        const sev = r.severity ?? 0;
+        const sevLabel = (sev > 1) ? "DEFECT" : "OK";
+        const sevClass = (sev > 1) ? "defect-badge defect-high" : "defect-badge status-ok";
+
+        const lat = r.latitude ?? 0;
+        const lng = r.longitude ?? 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.timestamp || "-"}</td>
+          <td>${lat.toFixed(6)}</td>
+          <td>${lng.toFixed(6)}</td>
+          <td>${(r.thickness_mm ?? 0).toFixed(1)}</td>
+          <td><span class="${sevClass}">${sevLabel}</span></td>
+          <td>${sev.toFixed(1)}</td>
+        `;
+        tbody.appendChild(tr);
+
+        // for graph
+        xs.push(r.timestamp || "");
+        ys.push(r.thickness_mm ?? 0);
+
+        lidarScans++;
+        if (sev > 1) lidarDefects++;
+      });
+
+      // update graph
+      Plotly.update('lidarChart', { x:[xs], y:[ys] }, lidarLayout);
+
+      // update counters
+      document.getElementById("lidarScans").textContent = lidarScans;
+      document.getElementById("lidarDefects").textContent = lidarDefects;
+
+      // update map marker dengan row terbaru (last element in original, first after reverse? easier: ambil last in rows)
+      if (rows.length > 0) {
+        const latest = rows[rows.length - 1]; // paling baru
+        if (latest.latitude && latest.longitude) {
+          if (currentMarker) map.removeLayer(currentMarker);
+          currentMarker = L.circleMarker([latest.latitude, latest.longitude], {
+            radius:8, color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:0.7
+          }).addTo(map);
+          map.setView([latest.latitude, latest.longitude], 16);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to load inspection logs", e);
+    }
+  }
+
+  // Initial load + auto refresh every 3s
+  loadInspectionLogs();
+  setInterval(loadInspectionLogs, 3000);
+
+  // Buttons
+  document.getElementById("btnStart").onclick = () => {
+    fetch(`${API_BASE}/api/control?action=start`).catch(()=>{});
+  };
+  document.getElementById("btnStop").onclick = () => {
+    fetch(`${API_BASE}/api/control?action=stop`).catch(()=>{});
+  };
+  document.getElementById("btnReset").onclick = () => {
+    fetch(`${API_BASE}/api/reset_data`)
+      .then(()=> {
+        document.getElementById("data-log").innerHTML = "";
+        document.getElementById("lidarScans").textContent = "0";
+        document.getElementById("lidarDefects").textContent = "0";
+        Plotly.update('lidarChart', { x:[[]], y:[[]] }, lidarLayout);
+      })
+      .catch(()=>{});
+  };
+});
+</script>
+</body>
+</html>
+

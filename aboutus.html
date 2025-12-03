@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./style.css" rel="stylesheet">
+  <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+<body class="bg-black text-white">
+<nav class="py-4">
+  <div class="container mx-auto px-2 flex justify-between items-center">
+    <div>
+      <a href="index.html"><img src="images/logo.png" alt="TrackEye logo" class="h-10 bg-gray-800 rounded-lg "></a> 
+    </div>
+    <div>
+      <ul class="flex space-x-4 text-lg font-bold text-white">
+        <li><a href="index.html" class="hover:text-orange-300">Home</a></li>
+        <li><a href="aboutus.html" class="hover:text-orange-300">About Us</a></li>
+        <li><a href="product.html" class="hover:text-orange-300">Product</a></li>
+        <li><a href="data.html" class="hover:text-orange-300">Data</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="aboutus" class="aboutus">
+ 
+    <div class="carousel-container ">
+      <div class="carousel">
+        <div class="carousel-item">
+          <img class="w-150 h-90 object-cover rounded-md" src="images/about us.jpeg" alt="About us image">
+        </div>
+        <div class="carousel-item">
+          <img class="w-150 h-90 object-cover rounded-md" src="images/selfie.jpeg" alt="Second image">
+        </div>
+        <div class="carousel-item">
+          <img class="w-150 h-90 object-cover rounded-md" src="images/sic 1st stage.jpeg" alt="Third image">
+        </div>
+        <div class="carousel-item">
+          <img class="w-150 h-90 object-cover rounded-md" src="images/candid with dr.ain.jpeg" alt="Fourth image">
+        </div>
+        <div class="carousel-item">
+          <img class="w-150 h-90 object-cover rounded-md" src="images/with dr.ain.jpeg" alt="Fifth image">
+        </div>
+      </div>
+    </div>
+
+
+    <style>
+    nav {
+  position: relative;
+  z-index: 9999;
+}
+
+
+.carousel-container {
+  margin-top: 50px; 
+  margin-bottom: 50px;
+  position: relative;
+  width: 100%;
+  display: block;
+  object-fit: cover; 
+  justify-content: center;
+  align-items: center;
+  height: 340px;
+
+}
+
+
+
+    .carousel {
+      display: flex;
+      transition: transform 1s ease-in-out;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .carousel-item img {
+      margin: auto; /* Ensures the image is centered within the carousel item */
+    }
+    </style>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const carousel = document.querySelector(".carousel");
+      let index = 0;
+
+      function autoScroll() {
+        index++;
+        if (index >= carousel.children.length) {
+          index = 0;
+        }
+        carousel.style.transform = `translateX(-${index * 100}%)`;
+      }
+
+      setInterval(autoScroll, 2000); // Adjust speed by changing the interval
+    });
+    </script>
+    </div>
+
+    <section id="banner" class="relative bg-linear-to-r from-orange-700 via-gray-900 to-black py-15 pb-5 pt-5 overflow-hidden">
+        <h2 class="heading font-bold md:text-4xl flex justify-center items-center">About Us </h2>
+        <h3 class="font-medium md:text-4xl flex justify-center items-center"> Diploma in Engineering Technology (Mechatronics) </h3>
+        <p class=" px-10 pt-6 pb-5 md:text-xl text-center flex justify-center items-center"> 
+            As a Mechatronics student in German-Malaysian Institute, we are require to develop a product or machine as our final year project.
+            Our team consist of 4 members and a supervisor who are dedicated 
+            to creating innovative solutions through the integration of mechanical, electronic, and software engineering.
+            We are passionate about leveraging our skills to design and build cutting-edge technologies that address real-world challenges.
+            Through collaboration and creativity, we aim to make a positive impact in the field of Mechatronics Engineering and contribute to advancements in various industries.
+        </p>
+    </div>
+
+    <section id="Members" class="members">
+    <div class="flex flex-col items-center space-y-5">
+        <h3 class="font-bold md:text-4xl flex justify-center items-center ">Team Members</h3>
+        <p class="font-medium pb-5 md:text-4xl flex justify-center items-center">Our Dedicated Team</p>
+        <div class="flex flex-col items-center px-5">
+            <img class="h-50 rounded-4xl " src="images/5.png" alt="Dr. Nor Afandi bin Sharif">
+            <div class="text-center">
+                <h3 class="font-medium md:text-2xl  pt-5">Dr. Nor Afandi bin Sharif</h3>
+                <h3 class="font-medium md:text-2xl  pb-5 ">Supervisor</h3>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <img class="h-50 rounded-4xl" src="images/3.png" alt="Muhammad Wafiuddin bin Iwanuddin">
+            <div class="text-center">
+                <h3 class="font-medium md:text-2xl pt-5">Muhammad Wafiuddin bin Iwanuddin</h3>
+                <h3 class="font-medium md:text-2xl pb-5">Team Leader & Advance Programmer</h3>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <img class="h-50 rounded-4xl" src="images/1.png" alt="Nur Eriqa binti Zaidi">
+            <div class="text-center">
+                <h3 class="font-medium md:text-2xl pt-5">Nur Eriqa binti Zaidi</h3>
+                <h3 class="font-medium md:text-2xl pb-5">Programmer</h3>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <img class="h-50 rounded-4xl" src="images/2.png" alt="Najwan bin Mohd Rozi">
+            <div class="text-center">
+                <h3 class="font-medium md:text-2xl pt-5">Najwan bin Mohd Rozi</h3>
+                <h3 class="font-medium md:text-2xl pb-5">Electrical Wiring</h3>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <img class="h-50 rounded-4xl" src="images/4.png" alt="Muhammad Fauzan Akmal bin Kamarun Zaman">
+            <div class="text-center">
+                <h3 class="font-medium md:text-2xl pt-5">Muhammad Fauzan Akmal bin Kamarun Zaman</h3>
+                <h3 class="font-medium md:text-2xl">Mechanical Designer</h3>
+            </div>
+        </div>
+    </div>
+</section>
+</script>
+  <!-- FOOTER -->
+  <footer class="container mx-auto px-6 py-8 text-white/70">
+    <div class="md:flex md:justify-between md:items-center">
+      <div class="mb-4 md:mb-0">
+        <img src="images/logo.png" alt="logo" class="h-8 inline-block">
+        <p class="mt-2 text-sm">© TrackEye — Built for inspections</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

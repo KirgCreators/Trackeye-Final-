@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./style.css" rel="stylesheet">
+  <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+  
+</head>
+<body class="bg-black text-white">
+<nav class="py-4">
+  <div class="container mx-auto px-2 flex justify-between items-center">
+    <div>
+      <a href="home.html"><img src="images/logo.png" alt="TrackEye logo" class="h-10 bg-gray-800 rounded-lg "></a> 
+    </div>
+    <div>
+      <ul class="flex space-x-4 text-lg font-bold text-white">
+        <li><a href="index.html" class="hover:text-orange-300">Home</a></li>
+        <li><a href="aboutus.html" class="hover:text-orange-300">About Us</a></li>
+        <li><a href="product.html" class="hover:text-orange-300">Product</a></li>
+        <li><a href="data.html" class="hover:text-orange-300">Data</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+<section id="banner" class="relative bg-linear-to-r from-black via-gray-900 to-orange-700 py-20 overflow-hidden">
+  <div class="container mx-auto px-2 flex items-start justify-between gap-12 flex-wrap">
+    <div class="flex flex-col justify-center w-full md:w-1/2">
+      <div class="pr-4 md:pl-12">
+        <h3 class="text-white text-4xl md:text-5xl font-bold uppercase mb-4 leading-tight">Welcome To TrackEye</h3>
+        <p class="text-orange-100 text-lg pb-6 leading-relaxed">
+          Representing our final year project as Mechatronics Engineering students from German-Malaysian Institute
+        </p>
+        <a href="aboutus.html" class="bg-orange-500 inline-block px-8 py-3  font-semibold text-white hover:bg-orange-600 transition">
+          Find out more about us
+        </a>
+        <a href="product.html" class=" bg-orange-500 inline-block px-8 py-3 font-semibold text-white hover:bg-orange-600 transition">
+          Find out more about product
+        </a>
+      </div>
+    </div>
+    <div class="w-full md:w-1/2 flex items-start justify-center md:justify-end mt-8 md:mt-0 md:absolute md:top-1/2 md:transform md:-translate-y-1/2 md:right-16">
+      <img class="w-40 md:w-90 lg:w-[507px] h-auto" src="images/ISO.png" alt="TrackEye vehicle">
+    </div>
+  </div>
+</section>
+
+<section id="Activities" class="py-16">
+  <div class="container mx-auto px-2">
+    <h2 class=" text -4xl font-bold  uppercase mb-10 justify-center items-center"> Activities </h2>
+
+   <div class="flex gap-6">
+
+    <div class="w-1/3 bg-gray-900 text-white shadow-lg rounded-lg overflow-hidden">
+      <div class="flex justify-center items-center bg-gray-800 p-4">
+        <img class="w-40 h-48 object-cover rounded-md" src="images/Trackeye Poster_page-0001.jpg" alt="VICE 2025">
+      </div>
+      <div class="px-4 py-6">
+        <h4 class="font-bold mb-2 text-white">VICE 2025</h4>
+        <p class="mb-4 text-gray-300">A Virtual Innovation Competition</p>
+      
+      </div>
+    </div>
+
+
+    <div class="w-1/3 bg-gray-900 text-white shadow-lg rounded-lg overflow-hidden">
+      <div class="flex justify-center items-center bg-gray-800 p-4">
+        <img class="w-60 h-48 object-cover rounded-md" src="images/kkdw.jpeg" alt="TVET@KKDW EKSPO 2025">
+      </div>
+      <div class="px-4 py-6">
+        <h4 class="font-bold mb-2 text-white">TVET@KKDW EKSPO 2025</h4>
+        <p class="mb-4 text-gray-300">Innovation Competition at Ipoh</p>
+        <a href="kkdw.html" class="bg-orange-500 inline-block px-4 py-2 text-sm text-white rounded hover:bg-orange-600">More Info</a>
+      </div>
+    </div>
+
+
+    <div class="w-1/3 bg-gray-900 text-white shadow-lg rounded-lg overflow-hidden">
+      <div class="flex justify-center items-center bg-gray-800 p-4">
+        <img class="w-60 h-48 object-cover rounded-md" src="images/sic.jpeg" alt="SIC 2025">
+      </div>
+      <div class="px-4 py-6">
+        <h4 class="font-bold mb-2 text-white">SIC 2025</h4>
+        <p class="mb-4 text-gray-300">Swiss Innovation Challenge 2025</p>
+        <a href="Sic.html" class="bg-orange-500 inline-block px-4 py-2 text-sm text-white rounded hover:bg-orange-600">More Info</a>
+      </div>
+    </div>
+
+   </div>
+   </div>
+  
+
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const fadeElements = document.querySelectorAll(".fade-box, .fade-image");
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("fade-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+
+  fadeElements.forEach(el => observer.observe(el));
+});
+</script>
+
+  <!-- FOOTER -->
+  <footer class="container mx-auto px-6 py-8 text-white/70">
+    <div class="md:flex md:justify-between md:items-center">
+      <div class="mb-4 md:mb-0">
+        <img src="images/logo.png" alt="logo" class="h-8 inline-block">
+        <p class="mt-2 text-sm">© TrackEye — Built for inspections</p>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
